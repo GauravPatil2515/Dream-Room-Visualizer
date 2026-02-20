@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dream Room Visualizer</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);color:#e0e0e0}
+.wrap{width:min(92vw,560px);padding:40px 36px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:18px;backdrop-filter:blur(12px)}
+h1{text-align:center;font-size:1.6em;margin-bottom:6px;background:linear-gradient(90deg,#f7971e,#ffd200);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{text-align:center;font-size:.85em;color:#aaa;margin-bottom:24px}
+label{display:block;font-size:.82em;color:#ccc;margin-bottom:5px;margin-top:14px}
+input,select{width:100%;padding:11px 14px;border:1px solid rgba(255,255,255,0.15);border-radius:10px;background:rgba(255,255,255,0.08);color:#fff;font-size:.95em;outline:none}
+input:focus,select:focus{border-color:#ffd200}
+select option{background:#302b63;color:#fff}
+button{width:100%;margin-top:22px;padding:13px;border:none;border-radius:12px;background:linear-gradient(90deg,#f7971e,#ffd200);color:#1a1a2e;font-size:1em;font-weight:bold;cursor:pointer;transition:opacity .2s}
+button:hover{opacity:.88}
+button:disabled{opacity:.5;cursor:wait}
+.out{margin-top:22px;padding:20px;background:rgba(0,0,0,0.35);border-radius:12px;white-space:pre-wrap;font-family:'Courier New',monospace;font-size:.82em;line-height:1.6;display:none;max-height:60vh;overflow-y:auto;color:#e8e8e8}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🏠 Dream Room Visualizer</h1>
+<p class="sub">Enter room size & style to visualize your dream room</p>
+<label>Room Size (e.g. 12x14)</label>
+<input id="size" placeholder="12x14" value="12x14">
+<label>Style</label>
+<select id="style">
+<option value="cyberpunk">Cyberpunk</option>
+<option value="boho">Boho</option>
+<option value="minimalist">Minimalist</option>
+<option value="industrial">Industrial</option>
+<option value="japanese">Japanese Zen</option>
+</select>
+<button id="btn" onclick="go()">✨ Visualize My Room</button>
+<div class="out" id="out"></div>
+</div>
+<script>
+async function go(){
+var b=document.getElementById("btn"),o=document.getElementById("out");
+var s=document.getElementById("size").value,st=document.getElementById("style").value;
+var d=s.trim()+" "+st;
+b.disabled=true;b.textContent="Generating...";o.style.display="none";
+try{
+var r=await fetch("/solve",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({data:d})});
+var j=await r.json();o.textContent=j.output;o.style.display="block";
+}catch(e){o.textContent="Something went wrong. Please try again.";o.style.display="block";}
+b.disabled=false;b.textContent="✨ Visualize My Room";
+}
+</script>
+</body>
+</html>
